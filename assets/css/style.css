@@ -47,6 +47,7 @@ li { margin: 4px 0; }
 
 .role { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
 .name-en { font-size: 20px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.availability { font-size: 15px; margin: -8px 0 16px; color: var(--accent); }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
 .links a { font-size: 14px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); }
 .links a:hover { border-color: var(--accent); text-decoration: none; }

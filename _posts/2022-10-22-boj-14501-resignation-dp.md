@@ -71,9 +71,9 @@ N^2 = 15^2 = 225 < 20억
 
 ```cpp
 /**
- * @template file author kadrick (kbk2581553@gmail.com)
+ * @template file author kadrick
  *
- * author:amkorousagi (hasmi5452@gmail.com)
+ * author:amkorousagi
  */
 #include <bits/stdc++.h>
 using namespace std;
@@ -128,9 +128,9 @@ int main(void) {
 
 ```cpp
 /**
- * @template file author kadrick (kbk2581553@gmail.com)
+ * @template file author kadrick
  *
- * author:amkorousagi (hasmi5452@gmail.com)
+ * author:amkorousagi
  */
 #include <bits/stdc++.h>
 using namespace std;
@@ -184,9 +184,9 @@ int main(void) {
 
 ```cpp
 /**
- * @template file author kadrick (kbk2581553@gmail.com)
+ * @template file author kadrick
  *
- * author:amkorousagi (hasmi5452@gmail.com)
+ * author:amkorousagi
  */
 #include <bits/stdc++.h>
 using namespace std;

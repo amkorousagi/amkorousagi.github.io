@@ -49,9 +49,9 @@ n \* m 만큼의 칸에서 4방향 모두 탐색
 
 ```cpp
 /**
- * @template file author kadrick (kbk2581553@gmail.com)
+ * @template file author kadrick
  *
- * author:amkorousagi (hasmi5452@gmail.com)
+ * author:amkorousagi
  */
 #include <bits/stdc++.h>
 using namespace std;

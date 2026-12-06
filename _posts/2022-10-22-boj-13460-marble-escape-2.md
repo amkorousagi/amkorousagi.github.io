@@ -73,9 +73,9 @@ n, m이 10일 때, 시간 복잡도는 4^10\*10 = 2^10^2\*10 = 1000^2\*10 = 10,0
 
 ```cpp
 /**
- * @template file author kadrick (kbk2581553@gmail.com)
+ * @template file author kadrick
  *
- * author:amkorousagi (hasmi5452@gmail.com)
+ * author:amkorousagi
  */
 #include <bits/stdc++.h>
 using namespace std;

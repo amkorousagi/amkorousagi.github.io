@@ -10,8 +10,23 @@ description: 온디바이스 추론 최적화·Computer Vision·NLP·ML 모델�
   {% assign tags_sorted = site.tags | sort %}
   <p class="tags tag-cloud">{% for t in tags_sorted %}{% if t[1].size > 1 %}<a class="tag" href="{{ '/blog/tags/' | relative_url }}#{{ t[0] | slugify: 'raw' }}">{{ t[0] }} <span class="count">{{ t[1].size }}</span></a>{% endif %}{% endfor %}<a class="tag" href="{{ '/blog/tags/' | relative_url }}">전체 태그 →</a></p>
   {% if site.posts.size > 0 %}
+  {% assign pinned_posts = site.posts | where_exp: "p", "p.pinned" | sort: "pinned" %}
+  {% if pinned_posts.size > 0 %}
+  <h2 class="list-head">대표 글</h2>
+  <ul class="post-list pinned">
+    {% for post in pinned_posts %}
+    <li>
+      <span class="date">{{ post.date | date: "%Y.%m.%d" }}</span>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+      {% if post.tags.size > 0 %}<p class="tags">{% for t in post.tags %}<a class="tag" href="{{ '/blog/tags/' | relative_url }}#{{ t | slugify: 'raw' }}">{{ t }}</a>{% endfor %}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <h2 class="list-head">전체 글</h2>
+  {% endif %}
   <ul class="post-list">
-    {% for post in site.posts %}
+    {% for post in site.posts %}{% if post.pinned %}{% continue %}{% endif %}
     <li>
       <span class="date">{{ post.date | date: "%Y.%m.%d" }}</span>
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a>

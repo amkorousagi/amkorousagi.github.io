@@ -1,7 +1,7 @@
 ---
 layout: post
 tags: ["Flutter", "Dart", "카메라", "이미지 처리", "iOS", "온디바이스 추론"]
-title: "Flutter 카메라 프레임을 이미지로 바꿨더니 옆으로 밀렸다: Uint8List.buffer와 행 패딩"
+title: "Flutter 카메라 프레임을 이미지로 바꿨더니 옆으로 밀렸다"
 description: iOS BGRA8888 카메라 프레임을 image 패키지로 바꿀 때 화면이 비스듬히 밀리는 원인. 뷰의 오프셋을 무시하는 .buffer, 그리고 bytesPerRow 패딩
 ---
 Flutter `camera` 플러그인으로 받은 iOS 프레임(`CameraImage`, BGRA8888)을 `image` 패키지의 `Image`로 바꿔 모델 입력에 쓰려고 했습니다. 그런데 결과 이미지가 옆으로 밀리고 비스듬하게 찢어져 나왔습니다. 원인 두 개가 겹쳐 있었습니다.

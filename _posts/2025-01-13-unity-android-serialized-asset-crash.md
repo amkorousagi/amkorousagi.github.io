@@ -1,8 +1,8 @@
 ---
 layout: post
 tags: ["Unity", "Android", "메모리", "디버깅", "직렬화"]
-title: "일부 Android 기기에서만 Unity 앱이 죽을 때: 직렬화 에셋의 메모리와 하나씩 끄는 실험"
-description: iOS와 상위 Android 기기에서는 멀쩡한데 일부 Android 기기에서만 씬 로드 시 앱이 종료될 때, 앱 힙 한도와 무거운 직렬화 에셋을 원인으로 좁혀 간 과정
+title: "일부 Android 기기에서만 Unity 앱이 죽을 때"
+description: iOS와 상위 Android 기기에서는 멀쩡한데 일부 기기에서만 씬 로드 때 앱이 꺼졌다. 원인은 앱 힙 한도와 무거운 직렬화 에셋이었다
 ---
 Unity로 만든 앱이 일부 Android 기기에서만 특정 화면에 들어갈 때 강제 종료됐습니다. iOS와 다른 Android 기기에서는 문제가 없었고 에러 로그도 뚜렷하지 않았습니다. 원인을 좁혀 간 순서대로 적어 둡니다.
 

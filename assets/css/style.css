@@ -109,3 +109,6 @@ ol.pubs li { margin: 6px 0; }
 .post table { border-collapse: collapse; display: block; overflow-x: auto; margin: 12px 0; font-size: 14px; }
 .post th, .post td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
 .post th { background: var(--chip); }
+
+.blog .list-head { font-size: 15px; color: var(--muted); margin: 28px 0 0; font-weight: 600; }
+.post-list.pinned li { border-bottom-color: var(--line); }

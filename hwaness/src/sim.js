@@ -300,6 +300,7 @@ function director(g, dt) {
 
 function rollChoices(g) {
   const pool = Object.keys(UPGRADES).filter((k) => g.up[k] < UPGRADES[k].max), out = [];
+  if (g.lvl === 1 && !g.up.auto) out.push(pool.splice(pool.indexOf('auto'), 1)[0]); // 첫 보상에는 자동 공격이 꼭 나온다
   while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(rnd(g) * pool.length), 1)[0]);
   return out;
 }
@@ -318,7 +319,7 @@ export function choose(g, i) {
 export function step(g, input, dt = DT) {
   if (g.phase !== 'play') return g;
   g.t += dt;
-  if (input.auto) input = autoTalk(g, input); else g.p.target = null;
+  if (input.auto && g.up.auto) input = autoTalk(g, input); else g.p.target = null;
   movePlayer(g, input, dt);
   if (input.yell) yell(g);
   talk(g, input, dt);

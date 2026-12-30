@@ -1,5 +1,5 @@
 // 입력, 화면 전환, 한 프레임 돌리기.
-import { createGame, step, choose, maxBreath, aimedFoe, topicOf, DT } from './sim.js';
+import { createGame, step, choose, maxBreath, nearest, aimedFoe, topicOf, DT } from './sim.js';
 import { STAGES, UPGRADES, PLAYER, xpFor, FOES } from './data.js';
 import { botInput } from './bot.js';
 import { glyphs } from './glyphs.js';
@@ -25,10 +25,12 @@ function input() {
   const k = (...a) => a.some((c) => keys.has(c)), i = { mx: 0, mz: 0, ax: 0, az: 0, talk: false, auto: false, roll: once.roll, yell: once.yell };
   i.mx = (k('KeyD', 'ArrowRight') ? 1 : 0) - (k('KeyA', 'ArrowLeft') ? 1 : 0); i.mz = (k('KeyS', 'ArrowDown') ? 1 : 0) - (k('KeyW', 'ArrowUp') ? 1 : 0);
   if (sticks.L) { i.mx = sticks.L.dx / 50; i.mz = sticks.L.dy / 50; }
-  // 직접 겨누는 동안만 그쪽에 말하고, 나머지는 저절로 말한다
+  // 처음에는 누르는 동안만 말한다. 자동 공격을 얻으면 직접 겨눌 때 말고는 저절로 말한다
   if (sticks.R && Math.hypot(sticks.R.dx, sticks.R.dy) > 14) { i.talk = true; i.ax = sticks.R.dx; i.az = sticks.R.dy; }
   else if (mouse.down) { const q = view.ground(mouse.x, mouse.y); i.talk = true; i.ax = q.x - g.p.x; i.az = q.z - g.p.z; }
-  else i.auto = true;
+  else if (g.up.auto) i.auto = true;
+  else if (sticks.R || k('KeyJ', 'Enter')) { const f = nearest(g.foes, g.p.x, g.p.z, 16); i.talk = true; if (f) { i.ax = f.x - g.p.x; i.az = f.z - g.p.z; } }
+  else if (mouse.used) { const q = view.ground(mouse.x, mouse.y); i.ax = q.x - g.p.x; i.az = q.z - g.p.z; }
   return i;
 }
 
@@ -46,6 +48,7 @@ function events(live) {
     else if (e.type === 'change') banner(e.phase === 1 ? '설계도가 바뀌었다' : '설계도가 또 바뀌었다');
     else if (e.type === 'claim') s.papers();
     else if (e.type === 'win' || e.type === 'lose') { audio.music(-1); endT = performance.now() + 2600; }
+    if (e.type === 'upgrade' && e.key === 'auto') banner('이제 저절로 말한다');
     if (e.type === 'gasp') banner('숨 좀 쉬고!');
     if (e.type === 'fixed' && !tips.drop) { tips.drop = 1; banner('떨어진 정보를 주우세요'); }
     if (g.p.rage >= PLAYER.rage && !tips.rage) { tips.rage = 1; banner(touch ? '화가 찼다. “야!!!”로 밀어내기' : '화가 찼다. Space로 밀어내기'); }
@@ -86,7 +89,7 @@ function finish() {
   const win = g.phase === 'won', s = g.stats, e = $('end'), sec = Math.round(g.t), time = `${Math.floor(sec / 60)}분 ${sec % 60}초`;
   const best = Number(store.get('best')) || 0; if (win && (!best || sec < best)) store.set('best', sec);
   e.querySelector('h2').textContent = win ? '거리 완성' : '말문이 막혔다';
-  e.querySelector('.lead').textContent = win ? (best && sec >= best ? `최고 기록은 ${Math.floor(best / 60)}분 ${best % 60}초입니다.` : '최고 기록입니다. 이제 다음 거리를 시키면 됩니다.') : `${STAGES[g.stage].name}에서 멈췄습니다. 말은 가까운 불량에게 저절로 나갑니다. 숨을 고르는 동안은 말이 멈추니 거리를 벌리고, 위험하면 구르세요.`;
+  e.querySelector('.lead').textContent = win ? (best && sec >= best ? `최고 기록은 ${Math.floor(best / 60)}분 ${best % 60}초입니다.` : '최고 기록입니다. 이제 다음 거리를 시키면 됩니다.') : `${STAGES[g.stage].name}에서 멈췄습니다. ${g.up.auto ? '숨을 고르는 동안은 말이 멈추니 거리를 벌리고, 위험하면 구르세요.' : '첫 보상에서 “알아서 말하기”를 고르면 누르지 않아도 말합니다.'}`;
   const acc2 = s.hits ? Math.round((s.exact / s.hits) * 100) : 0;
   e.querySelector('.nums').innerHTML = [[time, '걸린 시간'], [s.fixed, '고친 불량'], [s.syll, '쏟아낸 글자'], [acc2 + '%', '맞는 지적']].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('');
   $('log').textContent = s.said.join(' ') || '아무 말도 하지 않았습니다.';

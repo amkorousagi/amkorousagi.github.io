@@ -4,7 +4,7 @@ import { nearest, maxBreath, choose } from './sim.js';
 
 export function botInput(g, skill = 1) {
   const p = g.p, inp = { mx: 0, mz: 0, ax: 0, az: 0, talk: false, roll: false, yell: false };
-  if (g.phase === 'choose') { choose(g, Math.floor(g.t * 7) % g.choices.length); return inp; }
+  if (g.phase === 'choose') { const a = g.choices.indexOf('auto'); choose(g, a >= 0 ? a : Math.floor(g.t * 7) % g.choices.length); return inp; }
   let danger = 0;
   const away = (x, z, reach, w) => {
     const dx = p.x - x, dz = p.z - z, d = Math.hypot(dx, dz) || 0.1;

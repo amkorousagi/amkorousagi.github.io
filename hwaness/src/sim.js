@@ -1,5 +1,5 @@
 // 순수 게임 로직. 같은 시드 + 같은 입력 = 같은 결과.
-import { ARENA, PLAYER, VOICE, FOES, IDLE_SAYS, STAGES, UPGRADES, xpFor } from './data.js';
+import { ARENA, PLAYER, VOICE, AUTO, FOES, IDLE_SAYS, STAGES, UPGRADES, xpFor } from './data.js';
 
 export const DT = 1 / 60;
 
@@ -7,7 +7,7 @@ export function createGame(seed = 1) {
   return {
     seed: seed >>> 0, t: 0, nextId: 1, phase: 'play', stage: 0, fixedInStage: 0, spawned: 0, spawnT: 1.2, rest: 0,
     p: { x: 0, z: 2, hp: PLAYER.hp, maxHp: PLAYER.hp, breath: PLAYER.breath, rage: 0, roll: 0, rollCd: 0, rx: 0, rz: 1,
-      inv: 0, ax: 0, az: -1, mx: 0, mz: 0, talking: false, gasp: false, paintT: 0 },
+      inv: 0, ax: 0, az: -1, mx: 0, mz: 0, talking: false, gasp: false, paintT: 0, target: null },
     foes: [], words: [], bubbles: [], drops: [], paint: [], helpers: [],
     up: Object.fromEntries(Object.keys(UPGRADES).map((k) => [k, 0])),
     xp: 0, lvl: 0, choices: null, say: { text: '', i: 0, type: null, wait: 0 }, lastSay: '',
@@ -69,6 +69,19 @@ export function aimedFoe(g, ax, az) {
     if (s < bs) { bs = s; best = f; }
   }
   return best;
+}
+
+// 누르지 않아도 가까운 불량에게 말한다. 상대가 바뀌어 딴 얘기가 되면 한 번 끊고, 헐떡이기 전에 쉰다.
+function autoTalk(g, input) {
+  const p = g.p, gap = (f) => Math.hypot(f.x - p.x, f.z - p.z) - f.r;
+  const near = nearest(g.foes, p.x, p.z, AUTO.range), old = g.foes.find((f) => f.id === p.target);
+  const f = near && old && gap(old) < Math.min(AUTO.range, gap(near) + AUTO.swap) ? old : near;
+  const changed = f && f.id !== p.target;
+  p.target = f ? f.id : null;
+  if (!f) return { ...input, talk: false };
+  const cut = changed && p.talking && g.say.type !== topicOf(f.type);
+  const talk = !cut && (p.talking ? p.breath > AUTO.stop : p.breath > maxBreath(g) * AUTO.resume);
+  return { ...input, ax: f.x - p.x, az: f.z - p.z, talk };
 }
 
 function nextSentence(g) {
@@ -305,6 +318,7 @@ export function choose(g, i) {
 export function step(g, input, dt = DT) {
   if (g.phase !== 'play') return g;
   g.t += dt;
+  if (input.auto) input = autoTalk(g, input); else g.p.target = null;
   movePlayer(g, input, dt);
   if (input.yell) yell(g);
   talk(g, input, dt);

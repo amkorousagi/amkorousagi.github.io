@@ -7,6 +7,8 @@ export const PLAYER = {
   rollTime: 0.38, rollSpeed: 16, rollCd: 1.1, inv: 1.5, shoveR: 4.5, shove: 17, shoveStun: 0.55,
   rage: 100, rageHit: 30, rageTalk: 2.2,
 };
+// 저절로 말하기. range 안의 불량을 고르고, 숨이 stop 밑이면 쉬었다가 resume(최대 숨의 비율)까지 차면 다시 말한다. swap은 상대를 바꾸는 거리 차.
+export const AUTO = { range: 15, stop: 6, resume: 0.55, swap: 2 };
 export const VOICE = { gap: 0.085, space: 0.05, speed: 18, life: 0.85, dmg: 1, off: 0.55, exact: 1.5 };
 
 // 불량 유형. says는 이 유형을 겨눴을 때 쏟아내는 말.
@@ -22,7 +24,7 @@ export const FOES = {
   copy: { name: '복붙 시민', hp: 14, r: 0.85, speed: 2.1, xp: 1, says: [
     '똑같은 사람이 왜 둘이야!', '복사 좀 그만해!', '얼굴이라도 다르게 해!', '한 명만 남겨!', '옷 색이라도 바꿔!' ] },
   mini: { name: '복붙 조각', hp: 5, r: 0.5, speed: 3.4, xp: 1, like: 'copy' },
-  boss: { name: '설계도', hp: 1300, r: 2.1, speed: 1.5, xp: 0, says: [
+  boss: { name: '설계도', hp: 1450, r: 2.1, speed: 1.5, xp: 0, says: [
     '아까 설계도 얘기한 건 잊고!', '거리 하나부터 하라고!', '빼라고 한 건 빼!', '도시 전체 말고 여기만!', '처음부터 다시 말할게 들어!' ] },
 };
 export const IDLE_SAYS = ['거기 말고 여기!', '그리고 또 있어!', '아니 잠깐만 들어 봐!'];
@@ -30,8 +32,8 @@ export const IDLE_SAYS = ['거기 말고 여기!', '그리고 또 있어!', '아
 export const STAGES = [
   { name: '첫 번째 골목', quota: 12, cap: 5, every: 1.35, mix: { elbow: 5, roll: 2 } },
   { name: '시장 앞', quota: 22, cap: 7, every: 1.15, tough: 1.1, mix: { elbow: 4, roll: 4, agent: 3 } },
-  { name: '큰길', quota: 32, cap: 12, every: 0.88, tough: 1.55, mix: { elbow: 3, roll: 3, agent: 2, car: 3, copy: 1 } },
-  { name: '역 광장', quota: 42, cap: 18, every: 0.7, tough: 2.1, mix: { elbow: 3, roll: 4, agent: 3, car: 2, copy: 4 } },
+  { name: '큰길', quota: 32, cap: 12, every: 0.88, tough: 1.65, mix: { elbow: 3, roll: 3, agent: 2, car: 3, copy: 1 } },
+  { name: '역 광장', quota: 42, cap: 18, every: 0.7, tough: 2.3, mix: { elbow: 3, roll: 4, agent: 3, car: 2, copy: 4 } },
   { name: '설계도', boss: true, cap: 9, every: 1.9, tough: 2, mix: { elbow: 3, roll: 3, agent: 1 } },
 ];
 
